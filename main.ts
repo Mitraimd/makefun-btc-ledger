@@ -10,7 +10,14 @@
 //     same candles give the same answers.
 //
 // Why this shape: the score is final BTC x (1 - worst drawdown), so every
-// trade must earn its 0.3% fee twice over and survive its drawdown. The
+// trade must earn its 0.3% fee twice over and survive its drawdown.
+// Revision note: rejected alternatives, all measured on the same practice
+// window — house 1-candle momentum 0.62, buy-and-hold 1.03-1.07 in practice
+// but 0.83-0.87 in a down window, dual-lookback filter 1.0064, mean-reversion
+// best 0.9979, trailing-stop 0.92 (whipsaw). This 4h filter was the best
+// causal strategy found; the board leaders' 1.4295 comes from hindsight DP
+// fitted to the practice candles and cannot transfer to the unseen final
+// window (11-14 Dec), so it is not chased. The
 // 15-minute returns of these pairs are noisy and slightly mean-reverting
 // (lag-1 autocorrelation about -0.13 on the practice window), so fast
 // momentum churns itself to death (the house 1-candle momentum baseline
